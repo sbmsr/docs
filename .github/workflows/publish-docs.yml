@@ -29,7 +29,7 @@ jobs:
         run: fern check
       
   publish-docs:
-    name: Build and Publish Documentation
+    name: Generate and Publish Documentation
     needs: validate-fern-api
     runs-on: ubuntu-latest
 
@@ -48,7 +48,7 @@ jobs:
       - name: Upgrade to the latest RC # Remove this step if you want to use the latest stable version
         run: fern upgrade --rc
 
-      - name: Build and Publish Documentation with Fern
+      - name: Generate and Publish Documentation with Fern
         env:
           FERN_TOKEN: ${{ secrets.FERN_TOKEN }}
         run: fern generate --docs 
