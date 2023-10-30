@@ -7,7 +7,7 @@ on:
 
 jobs:
   validate-fern-api:
-    name: Validate using Fern API
+    name: Validate API definition and Fern configuration
     runs-on: ubuntu-latest
 
     steps:
@@ -17,10 +17,10 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v2
         with:
-          node-version: '14'
+          node-version: '18'
 
-      - name: Install Fern API
+      - name: Install Fern
         run: npm install -g fern-api
 
-      - name: Validate API with Fern
+      - name: Validate API definition and Fern configuration
         run: fern check
