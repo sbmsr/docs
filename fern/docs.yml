@@ -45,6 +45,7 @@ navigation:
         contents: 
           - page: Overview 
             path: ./pages/cli/overview.mdx
+            slug: cli
           - page: fern generate
             path: ./pages/cli/fern-generate.mdx
           - page: fern check
