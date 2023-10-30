@@ -14,7 +14,7 @@ $ fern generate --docs fern.docs.buildwithfern.com --preview
 Download @fern/registry Downloading manifest...
 Download @fern/registry Downloading...
 Download @fern/registry Parsing...
-[docs]: Published docs to https://fern-preview-fa86d0dd-7763-4d5f-84d8-6d630dc1742a.docs.buildwithfern.com
+[docs]: Published docs to https://fern-preview-3e0e506f-d277-4f13-be63-e609b7320db1.docs.buildwithfern.com
 ┌─
 │ ✓  Download @fern/registry
 │ ✓  fern.docs.buildwithfern.com
@@ -35,19 +35,23 @@ on:
       - main  
 
 jobs:
-  preview-docs:
+  generate-preview-docs:
+    name: Generate Documentation Preview
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout repo
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup node
+      - name: Setup Node.js
         uses: actions/setup-node@v3
+        with:
+          node-version: '18'
 
-      - name: Download Fern
+      - name: Install Fern
         run: npm install -g fern-api
 
-      - name: Generate Preview
+      - name: Generate Documentation Preview with Fern
         env:
           FERN_TOKEN: ${{ secrets.FERN_TOKEN }}
         run: fern generate --docs --preview
