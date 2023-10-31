@@ -134,9 +134,45 @@ browser tab or bookmark. Supported file types are `.png` and `.ico`.
 
 The following configuration options are optional and allow you to further personalize your documentation website.
 
+### Font 
+
+You can specify a custom font for your documentation website.
+
+<CodeBlock title = "fern directory">
+```diff
+  fern/
+  ├─ fern.config.json
+  ├─ generators.yml
+  ├─ definition/ # Alternatively, you can have an OpenAPI file
+    ├─ api.yml
+    └─ imdb.yml
++ ├─ fonts
++   ├─ your-font-regular.woff2
++   ├─ your-font-bold.woff2
++   └─ another-font-regular.woff2
+```
+</CodeBlock>
+
+You can reference the fonts in `docs.yml` by specifying the `path` to the font file. The supported file types are `.woff` and `.woff2`.
+
+The `headingsFont` is used for the page title and section titles. The `bodyFont` is used for the body text. The `codeFont` is used for code blocks.
+
+Here's an example of how to specify custom fonts:
+
+<CodeBlock title = "docs.yml">
+```yaml
+typography:
+  headingsFont:
+    path: ./fonts/Inter-Bold.woff2
+  bodyFont:
+    path: ./fonts/Inter-Regular.woff2
+  codeFont: 
+    path:  ./fonts/Roboto-Mono-Regular.woff2
+```
+
 ### Tabs
 
-Within the navigation you can add `tabs`. Tabs are used to group content together. Let's add a new tab so that we can include `Help Center` content in addition to our API Reference. Each tab has a `title` and `icon`. [Browse the icons available](https://fontawesome.com/search) from FontAwesome.
+Within the navigation you can add `tabs`. Tabs are used to group content together. Let's add a new tab so that we can include `Help Center` content in addition to our API Reference. Each tab has a `title` and `icon`. [Browse the icons available](./components/icons) from FontAwesome.
 
 <CodeBlock title="docs.yml">
 ```yaml
