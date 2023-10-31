@@ -68,10 +68,10 @@ navigation:
             path: ./pages/cli/fern-help.mdx
           - page: fern version 
             path: ./pages/cli/fern-version.mdx
-      - section: Tutorials
+      - section: Guides
         contents: 
           - page: Publishing to Maven Central  
-            path: ./pages/tutorials/publish-to-maven-central.mdx
+            path: ./pages/guides/publish-to-maven-central.mdx
           # - page: Use a TypeScript SDK with React Query
           #   path: ./pages/tutorials/typescript-sdk-react-query.mdx
           # - page: Generate a TypeScript SDK for your FastAPI backend
