@@ -41,31 +41,19 @@ generators:
 
 ## Publish to Public Package
 
-Publish the generated SDK to the local file system. Available on the Starter plan.
+Publish the generated SDK to Maven Central. Available on the Starter plan.
 
 <CodeBlock title="generators.yml">
 ```yaml
 generators:
   groups:
     public:
-      - name: fernapi/fern-typescript-node-sdk
+      - name: fernapi/fern-java-sdk
         version: 0.5.10
-        output:
-          location: npm
-          package-name: imdb # replace with your package name
+    output:
+      location: maven.buildwithfern.com
+      coordinate: com.imdb.fern:imdb # replace imdb with your org & package name
         github:
-          repository: imdb/imdb-node # replace imdb with your org & package name
-```
-</CodeBlock>
-
-
-
-<CodeBlock title="generators.yml">
-```yaml
-- name: fernapi/fern-java-sdk
-  version: 0.3.6
-  output:
-    location: maven.buildwithfern.com
-    coordinate: com.{your-org}.fern:plantstore
+          repository: imdb/imdb-java # replace imdb with your org & package name
 ```
 </CodeBlock>
