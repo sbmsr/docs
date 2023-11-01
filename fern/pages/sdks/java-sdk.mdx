@@ -35,7 +35,7 @@ generators:
         version: 0.5.13
         output:
           location: npm.buildwithfern.com
-          package-name: @fern-imdb/api # replace with your with your org name
+          package-name: @fern-imdb/api # replace with your package name
 ```
 </CodeBlock>
 
@@ -52,10 +52,12 @@ generators:
         version: 0.5.13
         output:
           location: maven
-          coordinate: io.github.imdb:imdb
+          # replace with your coordinate
+          # e.g., com.example.my-api:my-api
+          coordinate: io.github.imdb:imdb 
           username: ${MAVEN_USERNAME}
           password: ${MAVEN_PASSWORD}
         github:
-          repository: imdb/imdb-java    
+          repository: imdb/imdb-java # replace imdb your organization     
 ```
 </CodeBlock>
