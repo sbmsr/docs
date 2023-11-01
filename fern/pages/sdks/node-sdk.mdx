@@ -284,7 +284,10 @@ By default, the client will throw an error if the response from the server doesn
 
 ```yaml
 config: 
-  skipResponseValidation: true
+  extraDependencies: 
+    jest: "^29.7.0" # <-- examples
+    "@types/jest": "^29.5.5"
+    ts-jest: "^29.1.1"
 ```
 
 ### Treat Unknown As Any
