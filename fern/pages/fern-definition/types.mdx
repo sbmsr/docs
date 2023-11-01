@@ -70,6 +70,18 @@ types:
       breed: string
 ```
 
+You can extend multiple objects: 
+
+```yaml 
+types: 
+  GoldenRetriever: 
+    extends: 
+      - Dog 
+      - Pet 
+    properties: 
+      isGoodBoy: boolean
+```
+
 ### Aliases
 
 An Alias type is a renaming of an existing type. This is usually done for clarity.
