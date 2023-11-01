@@ -6,8 +6,28 @@ on:
       - main  
 
 jobs:
+  validate-fern-api:
+    name: Validate API
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install Fern
+        run: npm install -g fern-api
+
+      - name: Validate API with Fern
+        run: fern check
+
   generate-preview-docs:
     name: Generate Documentation Preview
+    needs: validate-fern-api
     runs-on: ubuntu-latest
 
     steps:
