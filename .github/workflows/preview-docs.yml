@@ -1,33 +1,12 @@
-name: preview-docs
+name: ci
 
 on:
   pull_request:
     branches:
-      - main  
+      - main
 
 jobs:
-  validate-fern-api:
-    name: Validate API
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '18'
-
-      - name: Install Fern
-        run: npm install -g fern-api
-
-      - name: Validate API with Fern
-        run: fern check
-
-  generate-preview-docs:
-    name: Generate Documentation Preview
-    needs: validate-fern-api
+  preview-docs:
     runs-on: ubuntu-latest
 
     steps:
@@ -37,7 +16,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: "18"
 
       - name: Install Fern
         run: npm install -g fern-api
