@@ -15,6 +15,7 @@ Types describe the data model of your API.
 - **`set`** _e.g., set\<string\>_
 - **`map`** _e.g., map\<string, integer\>_
 - **`optional`** _e.g., optional\<string\>_
+- **`literal`** _e.g., literal\<"Plants"\>_
 - **`unknown`** _Represents arbitrary JSON._
 
 ## Custom types
@@ -41,6 +42,7 @@ types:
       city: string
       state: string
       zip: string
+      country: literal<"USA">
 ```
 
 These represent JSON objects:
@@ -52,7 +54,8 @@ These represent JSON objects:
     "line1": "123 Happy Lane",
     "city": "New York",
     "state": "NY",
-    "zip": "10001"
+    "zip": "10001",
+    "country": "USA"
   }
 }
 ```
