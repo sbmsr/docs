@@ -17,7 +17,7 @@ tabs:
   backend:
     display-name: Server boilerplate
     icon: "fa-solid fa-server"
-  api:
+  api-reference:
     display-name: API Reference
     icon: "fa-solid fa-file-contract"
   api-definition: 
@@ -188,7 +188,7 @@ navigation:
             path: ./pages/server-boilerplate/flask.mdx
           - page: Django
             path: ./pages/server-boilerplate/django.mdx
-  - tab: api
+  - tab: api-reference
     layout: 
       - section: Overview
         contents: 
