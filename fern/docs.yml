@@ -100,53 +100,39 @@ navigation:
         contents:
           - page: Overview
             path: ./pages/fern-definition/definition.mdx
-            slug: fern-definition
           - page: Types
             path: ./pages/fern-definition/types.mdx
-            slug: fern-definition/types
           - page: Endpoints
             path: ./pages/fern-definition/endpoints.mdx
-            slug: fern-definition/endpoints
           - page: Errors
             path: ./pages/fern-definition/errors.mdx
-            slug: fern-definition/errors
           - page: Imports
             path: ./pages/fern-definition/imports.mdx
-            slug: fern-definition/imports
           - page: api.yml reference
             path: ./pages/fern-definition/api-yml.mdx
-            slug: fern-definition/api-yml-reference
+            slug: api-yml-reference
           - page: Packages
             path: ./pages/fern-definition/packages.mdx
-            slug: fern-definition/packages
   - tab: sdks
     layout: 
       - section: Generators
         contents: 
           - page: TypeScript Node.js SDK
             path: ./pages/sdks/node-sdk.mdx
-            slug: sdk/typescript-node
           - page: TypeScript Browser SDK
             path: ./pages/sdks/browser-sdk.mdx
-            slug: sdk/typescript-browser
           - page: Python SDK
             path: ./pages/sdks/python-sdk.mdx
-            slug: sdk/python
           - page: Java SDK
             path: ./pages/sdks/java-sdk.mdx
-            slug: sdk/java
           - page: Go SDK
             path: ./pages/sdks/go-sdk.mdx
-            slug: sdk/go
           - page: Ruby SDK
             path: ./pages/sdks/ruby-sdk.mdx
-            slug: sdk/ruby
           - page: C# SDK
             path: ./pages/sdks/csharp-sdk.mdx
-            slug: sdk/csharp
           - page: PHP SDK
             path: ./pages/sdks/php-sdk.mdx
-            slug: sdk/php
   - tab: docs
     layout: 
       - section: Overview
