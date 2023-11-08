@@ -20,7 +20,7 @@ jobs:
 
       - name: Install Fern
         run: npm install -g fern-api
-
+        
       - name: Generate Documentation Preview with Fern
         id: generate_docs
         env:
@@ -28,14 +28,15 @@ jobs:
         run: |
           output=$(fern generate --docs --preview)
           echo "$output"
-          echo "::set-output name=preview_url::$(echo "$output" | grep -o 'https://fern-preview-[0-9a-z\-]*.docs.buildwithfern.com')"
+          # Extract the URL and append it to GITHUB_ENV
+          echo "preview_url=$(echo "$output" | grep -oP '(?<=Published docs to )https://[^\s]*')" >> $GITHUB_ENV
 
       - name: Comment PR with URL using github-actions bot
         uses: actions/github-script@v4
         if: ${{ steps.generate_docs.outputs.preview_url }}
         with:
           script: |
-            const preview_url = '${{ steps.generate_docs.outputs.preview_url }}';
+            const preview_url = '${{ env.preview_url }}';
             const issue_number = context.issue.number;
             github.issues.createComment({
               ...context.repo,
