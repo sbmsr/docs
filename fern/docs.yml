@@ -57,7 +57,9 @@ navigation:
           - page: fern write definition
             path: ./pages/cli/fern-write-definition.mdx
           - page: fern upgrade
-            path: ./pages/cli/fern-upgrade.mdx            
+            path: ./pages/cli/fern-upgrade.mdx  
+          - page: fern token 
+            path: ./pages/cli/fern-token.mdx          
           - page: fern login
             path: ./pages/cli/fern-login.mdx            
           - page: fern register
