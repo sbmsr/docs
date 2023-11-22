@@ -169,6 +169,43 @@ export interface Person  { # <----- Overridden name
 }
 ```
 
+## Audiences
+
+The `x-fern-audiences` extension is used to mark endpoints with a particular audience
+so that you can filter your SDKs and Docs as you would like in Fern.  
+
+<CodeBlock title="openapi.yml">
+```yaml
+paths: 
+  /users: 
+    post: 
+      x-fern-audiences: # <------- mark with the public audience
+        - public
+      operationId: users_create
+      ...
+  /projects: 
+    post: 
+      operationId: projects_create
+      ...
+```
+</CodeBlock>
+
+In the example above, we have marked the `POST /users` endpoint with public audience. 
+To filter to the public audience, update your generators.yml
+
+<CodeBlock title="generators.yml">
+```yaml
+groups: 
+  sdks: 
+    audiences: # <------------- the generators will now be filtered to the public audience
+      - public 
+    generators: 
+      - name: fernapi/fern-tyepscript-node-sdk
+        version: 0.8.8
+        ...
+```
+</CodeBlock>
+
 ## Streaming
 
 The `x-fern-streaming` extension is used to specify that an endpoint's response is streamed.
